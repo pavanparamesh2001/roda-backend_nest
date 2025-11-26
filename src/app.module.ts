@@ -10,22 +10,30 @@ import { CaseModule } from './cases/cases.module';
 import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
 
+
+import { VendorModule } from './vendor/vendor.module';
+import { VendorLocationModule } from './vendor-location/vendor-location.module';
+
 @Module({
   imports: [
-    // ✅ Global configuration available everywhere
+    // Config
     ConfigModule.forRoot({ isGlobal: true }),
 
     // Database
     MongooseModule.forRoot('mongodb://127.0.0.1:27017/Replica'),
 
-    // Main app modules
+    // App Feature Modules
     IssuesModule,
     CompanyModule,
     StateModule,
     DistrictsModule,
     CaseModule,
     UserModule,
-    AuthModule,  // ✅ Needed to register /auth/login
+    AuthModule,
+
+    // ✅ Add These 2 Modules
+    VendorModule,
+    VendorLocationModule,
   ],
 })
 export class AppModule {}
